@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SACT — Công ty Cổ phần Giao dịch Hàng hóa Đông Nam Á</title>
+  <meta name="description" content="SACT — Môi giới hợp đồng hàng hóa chuyên nghiệp tại Việt Nam. Southeast Asia Commodities Trading Corporation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e2a26;
+      --ink-soft: #1a3f39;
+      --teal: #1f6b5c;
+      --teal-deep: #0d4a3e;
+      --mist: #e8f0ed;
+      --fog: #f3f7f5;
+      --paper: #fafcfb;
+      --brass: #9a7b2f;
+      --brass-light: #c4a84a;
+      --muted: #5a726c;
+      --line: rgba(14, 42, 38, 0.12);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Sora", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    /* —— Nav —— */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      padding: 1.1rem 0;
+      transition: background 0.4s var(--ease), backdrop-filter 0.4s, padding 0.3s;
+    }
+
+    .nav.scrolled {
+      background: rgba(250, 252, 251, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    .nav.scrolled .nav-brand { color: var(--ink); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav.scrolled .nav-links a { color: var(--muted); }
+    .nav.scrolled .nav-links a:hover { color: var(--teal); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 2rem;
+      height: 1.5rem;
+      position: relative;
+      z-index: 110;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      background: #fff;
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    .nav.scrolled .nav-toggle span { background: var(--ink); }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(1.08);
+      animation: heroZoom 18s var(--ease) forwards;
+    }
+
+    @keyframes heroZoom {
+      to { transform: scale(1); }
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 28, 25, 0.35) 0%, rgba(8, 28, 25, 0.55) 45%, rgba(8, 28, 25, 0.88) 100%),
+        linear-gradient(90deg, rgba(8, 28, 25, 0.5) 0%, transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 3rem));
+      margin: 0 auto;
+      padding: 0 0 5.5rem;
+    }
+
+    .hero-brand {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 12vw, 8.5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 1s 0.2s var(--ease) forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.25;
+      max-width: 22ch;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseIn 1s 0.45s var(--ease) forwards;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 38ch;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: riseIn 1s 0.65s var(--ease) forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: riseIn 1s 0.85s var(--ease) forwards;
+    }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.25s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--brass-light);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover { background: #d4b85c; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* —— Sections —— */
+    section { padding: 6rem 0; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+      font-weight: 300;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* —— About —— */
+    .about {
+      background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(31, 107, 92, 0.08), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(154, 123, 47, 0.06), transparent 50%),
+        var(--fog);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: end;
+    }
+
+    .about-names {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-names dt {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .about-names dd {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .about-names dd:last-child { margin-bottom: 0; }
+
+    .about-aside {
+      padding: 2.5rem 0 0;
+    }
+
+    .about-aside p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .meta-list li {
+      display: grid;
+      gap: 0.2rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-list strong {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta-list span {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* —— Services —— */
+    .services {
+      background: var(--teal-deep);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .services .section-label { color: var(--brass-light); }
+    .services .section-title { color: #fff; }
+    .services .section-desc { color: rgba(255, 255, 255, 0.72); }
+
+    .service-list {
+      margin-top: 3.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .service-item {
+      padding: 2.25rem 1.75rem 2.25rem 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      padding-right: 2rem;
+      padding-left: 0;
+    }
+
+    .service-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .service-item:nth-child(n + 2) {
+      padding-left: 2rem;
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--brass-light);
+      line-height: 1;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+
+    .service-item p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.65;
+    }
+
+    /* —— Contact —— */
+    .contact {
+      background:
+        linear-gradient(165deg, var(--mist) 0%, var(--paper) 55%, #eef4f1 100%);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .contact-details a,
+    .contact-details address {
+      font-style: normal;
+      display: block;
+    }
+
+    .contact-details strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-details span,
+    .contact-details a {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 0.25s;
+    }
+
+    .contact-details a:hover { color: var(--teal); }
+
+    .contact-form {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+
+    .contact-form textarea { min-height: 140px; }
+
+    .contact-form .btn-primary {
+      justify-self: start;
+      background: var(--teal-deep);
+      color: #fff;
+      margin-top: 0.35rem;
+    }
+
+    .contact-form .btn-primary:hover { background: var(--teal); }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* —— Footer —— */
+    .footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 3.5rem 0 2rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-legal-name {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      max-width: 28ch;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer h4 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      margin-bottom: 0.45rem;
+      line-height: 1.5;
+      transition: color 0.25s;
+    }
+
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* —— Responsive —— */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-layout,
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .service-list {
+        grid-template-columns: 1fr;
+      }
+
+      .service-item,
+      .service-item:nth-child(n + 2) {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 1.75rem 0;
+      }
+
+      .service-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle { display: block; }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--ink);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        font-size: 1.1rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s, visibility 0.35s;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-links a { color: #fff !important; }
+
+      .nav-toggle.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .nav-toggle.open span:nth-child(2) { opacity: 0; }
+      .nav-toggle.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .nav.scrolled .nav-toggle.open span { background: #fff; }
+
+      .hero-content { padding-bottom: 4rem; }
+      section { padding: 4.5rem 0; }
+      .container { width: min(1120px, calc(100% - 2rem)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">SACT</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#dich-vu">Dịch vụ</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Trang chủ">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"
+          alt="Kho hàng hóa và logistics toàn cầu"
+          width="1920"
+          height="1080"
+        />
+      </div>
+      <div class="hero-content">
+        <p class="hero-brand">SACT</p>
+        <h1>Môi giới hợp đồng hàng hóa Đông Nam Á</h1>
+        <p class="hero-lead">
+          Đồng hành cùng doanh nghiệp tiếp cận thị trường phái sinh hàng hóa với tư vấn chuyên sâu và vận hành minh bạch.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#lien-he">Liên hệ tư vấn</a>
+          <a class="btn btn-ghost" href="#dich-vu">Tìm hiểu dịch vụ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="gioi-thieu">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="section-label">Về chúng tôi</p>
+          <h2 class="section-title">Southeast Asia Commodities Trading Corporation</h2>
+          <p class="section-desc">
+            Công ty cổ phần chuyên môi giới hợp đồng hàng hóa, hoạt động tại Hà Nội từ năm 2021,
+            kết nối doanh nghiệp Việt Nam với thị trường giao dịch hàng hóa khu vực.
+          </p>
+          <dl class="about-names">
+            <dt>Tên tiếng Việt</dt>
+            <dd>Công ty Cổ phần Giao dịch Hàng hóa Đông Nam Á</dd>
+            <dt>Tên viết tắt</dt>
+            <dd>SACT</dd>
+          </dl>
+        </div>
+        <aside class="about-aside reveal">
+          <p>
+            Với vốn điều lệ 80 tỷ đồng, SACT cung cấp dịch vụ môi giới hợp đồng hàng hóa
+            cho doanh nghiệp cần quản trị rủi ro giá và tối ưu chiến lược giao dịch.
+          </p>
+          <ul class="meta-list">
+            <li>
+              <strong>Người đại diện pháp luật</strong>
+              <span>Trần Sơn Tùng — Chủ tịch HĐQT kiêm Tổng Giám đốc</span>
+            </li>
+            <li>
+              <strong>Ngày hoạt động</strong>
+              <span>04/05/2021</span>
+            </li>
+            <li>
+              <strong>Mã số thuế</strong>
+              <span>0109618450</span>
+            </li>
+            <li>
+              <strong>Tình trạng</strong>
+              <span>Đang hoạt động</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services" id="dich-vu">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">Dịch vụ</p>
+          <h2 class="section-title">Môi giới hợp đồng hàng hóa</h2>
+          <p class="section-desc">
+            Tập trung vào môi giới hợp đồng hàng hóa — hỗ trợ doanh nghiệp tiếp cận công cụ phái sinh
+            để bảo hiểm giá và giao dịch hiệu quả.
+          </p>
+        </div>
+        <ul class="service-list">
+          <li class="service-item reveal">
+            <span class="service-num">01</span>
+            <h3>Môi giới hợp đồng</h3>
+            <p>
+              Kết nối khách hàng với sàn giao dịch hàng hóa, thực hiện lệnh và theo dõi vị thế
+              theo nhu cầu kinh doanh thực tế.
+            </p>
+          </li>
+          <li class="service-item reveal">
+            <span class="service-num">02</span>
+            <h3>Tư vấn chiến lược</h3>
+            <p>
+              Phân tích biến động giá nguyên liệu, hỗ trợ xây dựng phương án phòng ngừa rủi ro
+              phù hợp từng ngành hàng.
+            </p>
+          </li>
+          <li class="service-item reveal">
+            <span class="service-num">03</span>
+            <h3>Đồng hành vận hành</h3>
+            <p>
+              Hỗ trợ quy trình mở tài khoản, báo cáo giao dịch và cập nhật thông tin thị trường
+              xuyên suốt quá trình hợp tác.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="lien-he">
+      <div class="container contact-layout">
+        <div class="reveal">
+          <p class="section-label">Liên hệ</p>
+          <h2 class="section-title">Kết nối với SACT</h2>
+          <p class="section-desc">
+            Để lại thông tin hoặc liên hệ trực tiếp — đội ngũ chúng tôi sẽ phản hồi trong thời gian sớm nhất.
+          </p>
+          <div class="contact-details">
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:courtmunoz897077@gmail.com">courtmunoz897077@gmail.com</a>
+            </div>
+            <div>
+              <strong>Điện thoại</strong>
+              <a href="tel:+84568148794">+84 568 148 794</a>
+            </div>
+            <div>
+              <strong>Trụ sở chính</strong>
+              <address>
+                <span>Tầng 1 CT 36 A, Phường Định Công,<br />Quận Hoàng Mai, Hà Nội, Việt Nam</span>
+              </address>
+            </div>
+            <div>
+              <strong>Website</strong>
+              <a href="https://hanghoaphaisinh.com" target="_blank" rel="noopener noreferrer">hanghoaphaisinh.com</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" action="mailto:courtmunoz897077@gmail.com" method="get" enctype="text/plain">
+          <label>
+            Họ và tên
+            <input type="text" name="name" required placeholder="Nguyễn Văn A" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="email@congty.com" autocomplete="email" />
+          </label>
+          <label>
+            Số điện thoại
+            <input type="tel" name="phone" placeholder="+84 ..." autocomplete="tel" />
+          </label>
+          <label>
+            Nội dung
+            <textarea name="message" required placeholder="Mô tả nhu cầu tư vấn của bạn..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Gửi yêu cầu</button>
+          <p class="form-note">Hoặc gửi email trực tiếp tới courtmunoz897077@gmail.com</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">SACT</p>
+          <p class="footer-legal-name">Công ty Cổ phần Giao dịch Hàng hóa Đông Nam Á</p>
+          <p>Southeast Asia Commodities Trading Corporation</p>
+        </div>
+        <div class="footer-col">
+          <h4>Thông tin pháp lý</h4>
+          <p>MST: 0109618450</p>
+          <p>Vốn điều lệ: 80.000.000.000 đồng</p>
+          <p>Ngày hoạt động: 04/05/2021</p>
+        </div>
+        <div class="footer-col">
+          <h4>Liên hệ</h4>
+          <a href="mailto:courtmunoz897077@gmail.com">courtmunoz897077@gmail.com</a>
+          <a href="tel:+84568148794">+84 568 148 794</a>
+          <p>Tầng 1 CT 36 A, P. Định Công,<br />Q. Hoàng Mai, Hà Nội</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> SACT. Mọi quyền được bảo lưu.</p>
+        <p>Đang hoạt động tại Việt Nam</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const nav = document.getElementById("nav");
+      const toggle = document.getElementById("navToggle");
+      const links = document.getElementById("navLinks");
+      const year = document.getElementById("year");
+
+      year.textContent = new Date().getFullYear();
+
+      window.addEventListener("scroll", function () {
+        nav.classList.toggle("scrolled", window.scrollY > 40);
+      }, { passive: true });
+
+      toggle.addEventListener("click", function () {
+        const open = links.classList.toggle("open");
+        toggle.classList.toggle("open", open);
+        toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+      });
+
+      links.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          links.classList.remove("open");
+          toggle.classList.remove("open");
+        });
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      );
+      reveals.forEach(function (el) { io.observe(el); });
+
+      document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const name = fd.get("name");
+        const email = fd.get("email");
+        const phone = fd.get("phone") || "Không có";
+        const message = fd.get("message");
+        const subject = encodeURIComponent("Yêu cầu tư vấn từ " + name);
+        const body = encodeURIComponent(
+          "Họ tên: " + name + "\nEmail: " + email + "\nĐiện thoại: " + phone + "\n\n" + message
+        );
+        window.location.href =
+          "mailto:courtmunoz897077@gmail.com?subject=" + subject + "&body=" + body;
+      });
+    })();
+  </script>
+</body>
+</html>
